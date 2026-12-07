@@ -129,7 +129,7 @@ nav:not(.scrolled) .burger,.burger.open{color:#d4b87a}
 .hero .slide-2{background-image:url('site/hero-2.jpg')}
 @media (max-width:760px){
   .hero .slide-1{background-image:url('site/hero-1-mobile.jpg')}
-  .hero .slide-2{background-image:url('site/hero-2-mobile.jpg')}
+  .hero .slide-2{background-image:url('site/hero-2-mobile.jpg');background-position:58% center} /* visages du couple au centre */
 }
 /* photo 1 : zoom avant, photo 2 : zoom arrière ; l'animation continue pendant le fondu de sortie */
 .hero .slide.zoom-in{animation:heroZoomIn 9s linear forwards}
@@ -204,8 +204,8 @@ section{padding:clamp(90px,12vw,160px) clamp(20px,6vw,90px);position:relative}
 .frame img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- portfolio : galerie à cadres irréguliers ---------- */
-.gallery{max-width:2100px;margin:0 auto;display:flex;flex-direction:column;gap:1px}
-.g-row{display:flex;gap:1px}
+.gallery{max-width:2100px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(3px,.45vw,8px)}
+.g-row{display:flex;gap:clamp(3px,.45vw,8px)}
 .g-item{position:relative;cursor:pointer;background:#0a0a0a;min-width:0;border-radius:2px;overflow:hidden;--bw:2px 2px 2px 3px}
 .g-p{flex:.6667 1 0;aspect-ratio:2/3}
 .g-l{flex:1.5 1 0;aspect-ratio:3/2}
@@ -1033,7 +1033,7 @@ function mason(){
 }
 mason();addEventListener('resize',mason);mq.addEventListener('change',mason);
 // ---------- vidéos : chaque vidéo alignée sur le titre de son texte (ordinateur) ----------
-const VIDEO2_DECALAGE=50; // pixels en plus pour descendre la 2e vidéo sous son titre
+const VIDEO2_DECALAGE=5; // pixels en plus pour descendre la 2e vidéo sous son titre
 function alignFilm(){
   const inner=document.querySelector('.cinema-inner');if(!inner)return;
   const box=inner.querySelector('.screens'),sc=[...inner.querySelectorAll('.screen')],ti=[...inner.querySelectorAll('.cinema-txt .ctitle')];
