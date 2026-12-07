@@ -118,11 +118,10 @@ nav:not(.scrolled) .logo span{color:#d4b87a}
 .hero{position:relative;height:100vh;min-height:640px;overflow:hidden}
 .hero .slide{
   position:absolute;inset:0;background-size:cover;background-position:center;
-  opacity:0;transform:scale(1.02);
-  transition:opacity 2.8s ease;
+  opacity:0;
+  transition:opacity 1.6s ease;
 }
-.hero .slide.active{opacity:1;animation:kenburns 9s ease-out forwards}
-@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.hero .slide.active{opacity:1}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.45) 0%,rgba(13,12,10,.1) 40%,rgba(13,12,10,.6) 100%)}
 .letterbox{position:absolute;left:0;right:-1px;height:calc(11vh + 2px);background:#f7f5f0;z-index:20;transition:transform 2.2s var(--ease) .4s;will-change:transform}
 .letterbox.top{top:-1px;transform-origin:top}
@@ -448,7 +447,6 @@ footer .soc svg{width:18px;height:18px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
-  .hero .slide.active{transform:none}
 }
 a:focus-visible,button:focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
 </style>
